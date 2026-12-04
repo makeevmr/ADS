@@ -2,13 +2,13 @@
 
 #include <cstddef>
 
-#include "min_max_node.hpp"
-
-namespace NAds::NDs::NMinMaxQueue {
+namespace NAds::NDs::NStack {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // Stack implementation with T* dynamic array
+// TODO:
+// - don't handle top on empty stack as error, should be UB.
 template <typename T>
 class TStack {
 public:
@@ -74,18 +74,8 @@ private:
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// Specialization for a problem condition
-template <>
-template <>
-class TStack<TMinMaxNode>::TMoveStackContent<TMinMaxNode> {
-public:
-  static void get(TStack<TMinMaxNode>& move_to, TStack<TMinMaxNode>& move_from);
-};
+}  // namespace NAds::NDs::NStack
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
-}  // namespace NAds::NDs::NMinMaxQueue
-
-#define ADS_DS_MIN_MAX_QUEUE_STACK_INL_HPP_
+#define ADS_DS_STACK_STACK_INL_HPP_
 #include "stack-inl.hpp"
-#undef ADS_DS_MIN_MAX_QUEUE_STACK_INL_HPP_
+#undef ADS_DS_STACK_STACK_INL_HPP_

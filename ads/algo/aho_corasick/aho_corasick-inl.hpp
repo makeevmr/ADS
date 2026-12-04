@@ -1,4 +1,4 @@
-#ifndef ADS_DS_AHO_CORASICK_AHO_CORASICK_AUTOMATA_INL_HPP_
+#ifndef ADS_ALGO_AHO_CORASICK_AHO_CORASICK_INL_HPP_
 #error "Direct inclusion of this file is not allowed, include aho_corasick.hpp"
 // For the sake of sane code completion.
 #include "aho_corasick.hpp"
@@ -7,7 +7,7 @@
 #include <queue>
 #include <algorithm>
 
-namespace NAds::NDs::NAhoCorasick {
+namespace NAds::NAlgo::NAhoCorasick {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -115,4 +115,4 @@ TAhoCorasick<AlphaLeft, AlphaRight>::TNode::TNode()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-}  // namespace NAds::NDs::NAhoCorasick
+}  // namespace NAds::NAlgo::NAhoCorasick

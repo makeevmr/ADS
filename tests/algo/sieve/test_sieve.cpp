@@ -1,10 +1,11 @@
 #include <gtest/gtest.h>
 
-#include "algo/expect_equality.hpp"
 #include "algo/sieve/sieve.hpp"
 
-using namespace NAds::NAlgo;
+#include "utils/expect/expect_equality.hpp"
+
 using namespace NAds::NAlgo::NSieve;
+using namespace NTests::NUtils::NExpect;
 
 TEST(SieveOfEratosthenes, Test1) {
   std::vector<bool> expected_result = {false, false, true, true, false, true, false, true, false};

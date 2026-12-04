@@ -1,9 +1,10 @@
 #include <gtest/gtest.h>
 
-#include "algo/expect_equality.hpp"
 #include "algo/kmp/kmp.hpp"
 
-using namespace NAds::NAlgo;
+#include "utils/expect/expect_equality.hpp"
+
+using namespace NTests::NUtils::NExpect;
 using namespace NAds::NAlgo::NKmp;
 
 // TODO: add tests

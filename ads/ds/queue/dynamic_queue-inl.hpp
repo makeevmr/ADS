@@ -1,118 +1,17 @@
-#ifndef ADS_DS_QUEUE_QUEUE_INL_HPP_
-#error "Direct inclusion of this file is not allowed, include queue.hpp"
+#ifndef ADS_DS_QUEUE_DYNAMIC_QUEUE_INL_HPP_
+#error "Direct inclusion of this file is not allowed, include dynamic_queue.hpp"
 // For the sake of sane code completion.
-#include "queue.hpp"
+#include "dynamic_queue.hpp"
 #endif
 
 #include <stdexcept>
-#include <type_traits>
 
 namespace NAds::NDs::NQueue {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-template <typename T, std::size_t N>
-TQueue<T, N>::TQueue() noexcept
-    : Size_(0),
-      TopPointer_(0),
-      BackPointer_(0) {}
-
-template <typename T, std::size_t N>
-TQueue<T, N>::TQueue(const TQueue<T, N>& other) = default;
-
-template <typename T, std::size_t N>
-TQueue<T, N>::TQueue& TQueue<T, N>::operator=(const TQueue<T, N>& other) = default;
-
-template <typename T, std::size_t N>
-TQueue<T, N>::TQueue(TQueue<T, N>&& other) noexcept = default;
-
-template <typename T, std::size_t N>
-TQueue<T, N>::TQueue& TQueue<T, N>::operator=(TQueue<T, N>&& other) noexcept = default;
-
-template <typename T, std::size_t N>
-TQueue<T, N>::~TQueue() = default;
-
-template <typename T, std::size_t N>
-[[nodiscard]] TQueue<T, N>::TReference TQueue<T, N>::front() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty queue");
-  }
-  return Data_[TopPointer_];
-}
-
-template <typename T, std::size_t N>
-[[nodiscard]] TQueue<T, N>::TConstReference TQueue<T, N>::front() const {
-  if (Size_ == 0) {
-    throw std::length_error("Empty queue");
-  }
-  return Data_[TopPointer_];
-}
-
-template <typename T, std::size_t N>
-[[nodiscard]] TQueue<T, N>::TReference TQueue<T, N>::back() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty queue");
-  }
-  std::size_t index = BackPointer_ == 0 ? N - 1 : BackPointer_ - 1;
-  return Data_[index];
-}
-
-template <typename T, std::size_t N>
-[[nodiscard]] TQueue<T, N>::TConstReference TQueue<T, N>::back() const {
-  if (Size_ == 0) {
-    throw std::length_error("Empty queue");
-  }
-  std::size_t index = BackPointer_ == 0 ? N - 1 : BackPointer_ - 1;
-  return Data_[index];
-}
-
-template <typename T, std::size_t N>
-[[nodiscard]] bool TQueue<T, N>::empty() const noexcept {
-  return Size_ == 0;
-}
-
-template <typename T, std::size_t N>
-[[nodiscard]] std::size_t TQueue<T, N>::getSize() const noexcept {
-  return Size_;
-}
-
-template <typename T, std::size_t N>
-void TQueue<T, N>::pop() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty queue");
-  }
-  ++TopPointer_ %= N;
-  --Size_;
-}
-
-template <typename T, std::size_t N>
-void TQueue<T, N>::push(const T& value) {
-  Data_[BackPointer_] = value;
-  if (Size_ == N) {
-    ++TopPointer_ %= N;
-    ++BackPointer_ %= N;
-  } else {
-    ++BackPointer_ %= N;
-    ++Size_;
-  }
-}
-
-template <typename T, std::size_t N>
-void TQueue<T, N>::push(T&& value) {
-  Data_[BackPointer_] = std::move(value);
-  if (Size_ == N) {
-    ++TopPointer_ %= N;
-    ++BackPointer_ %= N;
-  } else {
-    ++BackPointer_ %= N;
-    ++Size_;
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 template <typename T>
-TQueue<T, 0>::TQueue(std::size_t capacity)
+TDynamicQueue<T>::TDynamicQueue(std::size_t capacity)
     : Data_(reinterpret_cast<T*>(::operator new(sizeof(T) * capacity))),
       Size_(0),
       Capacity_(capacity),
@@ -120,7 +19,7 @@ TQueue<T, 0>::TQueue(std::size_t capacity)
       BackPointer_(0) {}
 
 template <typename T>
-TQueue<T, 0>::TQueue(const TQueue<T, 0>& other)
+TDynamicQueue<T>::TDynamicQueue(const TDynamicQueue<T>& other)
     : Data_(reinterpret_cast<T*>(::operator new(sizeof(T) * other.Capacity_))),
       Size_(other.Size_),
       Capacity_(other.Capacity_),
@@ -130,7 +29,7 @@ TQueue<T, 0>::TQueue(const TQueue<T, 0>& other)
 }
 
 template <typename T>
-TQueue<T, 0>::TQueue& TQueue<T, 0>::operator=(const TQueue<T, 0>& other) {
+TDynamicQueue<T>::TDynamicQueue& TDynamicQueue<T>::operator=(const TDynamicQueue<T>& other) {
   if (this != &other) {
     T* new_data = reinterpret_cast<T*>(::operator new(sizeof(T) * other.Capacity_));
     std::size_t copied_objects = 0;
@@ -160,7 +59,7 @@ TQueue<T, 0>::TQueue& TQueue<T, 0>::operator=(const TQueue<T, 0>& other) {
 }
 
 template <typename T>
-TQueue<T, 0>::TQueue(TQueue<T, 0>&& other) noexcept
+TDynamicQueue<T>::TDynamicQueue(TDynamicQueue<T>&& other) noexcept
     : Data_(nullptr),
       Size_(0),
       Capacity_(0),
@@ -170,7 +69,7 @@ TQueue<T, 0>::TQueue(TQueue<T, 0>&& other) noexcept
 }
 
 template <typename T>
-TQueue<T, 0>::TQueue& TQueue<T, 0>::operator=(TQueue<T, 0>&& other) noexcept {
+TDynamicQueue<T>::TDynamicQueue& TDynamicQueue<T>::operator=(TDynamicQueue<T>&& other) noexcept {
   if (this != &other) {
     free(Size_);
     Data_ = nullptr;
@@ -184,12 +83,12 @@ TQueue<T, 0>::TQueue& TQueue<T, 0>::operator=(TQueue<T, 0>&& other) noexcept {
 }
 
 template <typename T>
-TQueue<T, 0>::~TQueue() {
+TDynamicQueue<T>::~TDynamicQueue() {
   free(Size_);
 }
 
 template <typename T>
-[[nodiscard]] TQueue<T, 0>::TReference TQueue<T, 0>::front() {
+[[nodiscard]] TDynamicQueue<T>::TReference TDynamicQueue<T>::front() {
   if (Size_ == 0) {
     throw std::length_error("Empty queue");
   }
@@ -197,7 +96,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] TQueue<T, 0>::TConstReference TQueue<T, 0>::front() const {
+[[nodiscard]] TDynamicQueue<T>::TConstReference TDynamicQueue<T>::front() const {
   if (Size_ == 0) {
     throw std::length_error("Empty queue");
   }
@@ -205,7 +104,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] TQueue<T, 0>::TReference TQueue<T, 0>::back() {
+[[nodiscard]] TDynamicQueue<T>::TReference TDynamicQueue<T>::back() {
   if (Size_ == 0) {
     throw std::length_error("Empty queue");
   }
@@ -214,7 +113,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] TQueue<T, 0>::TConstReference TQueue<T, 0>::back() const {
+[[nodiscard]] TDynamicQueue<T>::TConstReference TDynamicQueue<T>::back() const {
   if (Size_ == 0) {
     throw std::length_error("Empty queue");
   }
@@ -223,17 +122,17 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] bool TQueue<T, 0>::empty() const noexcept {
+[[nodiscard]] bool TDynamicQueue<T>::empty() const noexcept {
   return Size_ == 0;
 }
 
 template <typename T>
-[[nodiscard]] std::size_t TQueue<T, 0>::getSize() const noexcept {
+[[nodiscard]] std::size_t TDynamicQueue<T>::getSize() const noexcept {
   return Size_;
 }
 
 template <typename T>
-void TQueue<T, 0>::pop() {
+void TDynamicQueue<T>::pop() {
   if (Size_ == 0) {
     throw std::length_error("Empty queue");
   }
@@ -245,7 +144,7 @@ void TQueue<T, 0>::pop() {
 }
 
 template <typename T>
-void TQueue<T, 0>::push(const T& value) {
+void TDynamicQueue<T>::push(const T& value) {
   if (Size_ == Capacity_) {
     resize();
   }
@@ -255,7 +154,7 @@ void TQueue<T, 0>::push(const T& value) {
 }
 
 template <typename T>
-void TQueue<T, 0>::push(T&& value) {
+void TDynamicQueue<T>::push(T&& value) {
   if (Size_ == Capacity_) {
     resize();
   }
@@ -265,7 +164,7 @@ void TQueue<T, 0>::push(T&& value) {
 }
 
 template <typename T>
-void TQueue<T, 0>::swap(TQueue<T, 0>& other) noexcept {
+void TDynamicQueue<T>::swap(TDynamicQueue<T>& other) noexcept {
   std::swap(Data_, other.Data_);
   std::swap(Size_, other.Size_);
   std::swap(Capacity_, other.Capacity_);
@@ -274,7 +173,7 @@ void TQueue<T, 0>::swap(TQueue<T, 0>& other) noexcept {
 }
 
 template <typename T>
-void TQueue<T, 0>::free(std::size_t destructor_calls) noexcept {
+void TDynamicQueue<T>::free(std::size_t destructor_calls) noexcept {
   if (!std::is_trivially_destructible_v<T>) {
     std::size_t destruction_index = TopPointer_;
     std::size_t destroyed_objects = 0;
@@ -288,7 +187,7 @@ void TQueue<T, 0>::free(std::size_t destructor_calls) noexcept {
 }
 
 template <typename T>
-void TQueue<T, 0>::uninitializedCopy(const TQueue<T, 0>& other) {
+void TDynamicQueue<T>::uninitializedCopy(const TDynamicQueue<T>& other) {
   std::size_t copied_objects = 0;
   std::size_t other_data_index = other.TopPointer_;
   try {
@@ -303,7 +202,7 @@ void TQueue<T, 0>::uninitializedCopy(const TQueue<T, 0>& other) {
 }
 
 template <typename T>
-void TQueue<T, 0>::resize() {
+void TDynamicQueue<T>::resize() {
   if (Capacity_ == 0) {
     ::operator delete(Data_);
     Capacity_ = 1;

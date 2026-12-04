@@ -1,4 +1,4 @@
-#ifndef ADS_DS_MIN_MAX_QUEUE_STACK_INL_HPP_
+#ifndef ADS_DS_STACK_STACK_INL_HPP_
 #error "Direct inclusion of this file is not allowed, include stack.hpp"
 // For the sake of sane code completion.
 #include "stack.hpp"
@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <type_traits>
 
-namespace NAds::NDs::NMinMaxQueue {
+namespace NAds::NDs::NStack {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -206,28 +206,4 @@ void TStack<T>::uninitializedCopy(T* copy_to, const TStack<T>& copy_from) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// Specialization for a problem condition
-void TStack<TMinMaxNode>::TMoveStackContent<TMinMaxNode>::get(TStack<TMinMaxNode>& move_to,
-                                                              TStack<TMinMaxNode>& move_from) {
-  while (!move_from.empty()) {
-    if (move_to.empty()) {
-      TMinMaxNode& move_from_top = move_from.top();
-      move_to.push(
-          TMinMaxNode{move_from_top.SelfValue, move_from_top.SelfValue, move_from_top.SelfValue});
-    } else {
-      TMinMaxNode& move_to_top = move_to.top();
-      TMinMaxNode& move_from_top = move_from.top();
-      move_to.push(
-          TMinMaxNode{move_from_top.SelfValue,
-                      move_to_top.MinValue < move_from_top.SelfValue ? move_to_top.MinValue
-                                                                     : move_from_top.SelfValue,
-                      move_to_top.MaxValue > move_from_top.SelfValue ? move_to_top.MaxValue
-                                                                     : move_from_top.SelfValue});
-    }
-    move_from.pop();
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
-}  // namespace NAds::NDs::NMinMaxQueue
+}  // namespace NAds::NDs::NStack

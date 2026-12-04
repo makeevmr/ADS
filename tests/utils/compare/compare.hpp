@@ -1,6 +1,6 @@
 #pragma once
 
-namespace NAds::NDs::NHeap {
+namespace NTests::NUtils::NCompare {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -18,8 +18,8 @@ public:
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-}  // namespace NAds::NDs::NHeap
+}  // namespace NTests::NUtils::NCompare
 
-#define ADS_DS_HEAP_COMPARE_INL_HPP_
+#define TESTS_UTILS_COMPARE_COMPARE_INL_HPP_
 #include "compare-inl.hpp"
-#undef ADS_DS_HEAP_COMPARE_INL_HPP_
+#undef TESTS_UTILS_COMPARE_COMPARE_INL_HPP_

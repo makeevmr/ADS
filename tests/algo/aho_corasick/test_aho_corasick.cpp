@@ -1,11 +1,11 @@
+#include <gtest/gtest.h>
+
 #include <unordered_map>
 #include <unordered_set>
 
-#include <gtest/gtest.h>
-
 #include "algo/aho_corasick/aho_corasick.hpp"
 
-using namespace NAds::NDs::NAhoCorasick;
+using namespace NAds::NAlgo::NAhoCorasick;
 
 using TLetterAhoCorasick = TAhoCorasick<'a', 'z'>;
 

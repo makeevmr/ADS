@@ -2,7 +2,7 @@
 
 #include <vector>
 
-namespace NAds::NAlgo {
+namespace NTests::NUtils::NExpect {
 
 template <typename T>
 void expectVectorEquality(const std::vector<T>& computed_vec, const std::vector<T>& expected_vec) {
@@ -12,4 +12,4 @@ void expectVectorEquality(const std::vector<T>& computed_vec, const std::vector<
   }
 }
 
-}  // namespace NAds::NAlgo
+}  // namespace NTests::NUtils::NExpect

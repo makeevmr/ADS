@@ -1,9 +1,11 @@
 #include <gtest/gtest.h>
 
 #include "ds/heap/heap.hpp"
+
 #include "utils/compare/compare.hpp"
 
 using namespace NAds::NDs::NHeap;
+using namespace NTests::NUtils::NCompare;
 
 TEST(Heap, SimpleTest) {
   const int heap_size = 1000;

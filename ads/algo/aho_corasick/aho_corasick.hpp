@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <limits>
 
-namespace NAds::NDs::NAhoCorasick {
+namespace NAds::NAlgo::NAhoCorasick {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -59,8 +59,8 @@ private:
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-}  // namespace NAds::NDs::NAhoCorasick
+}  // namespace NAds::NAlgo::NAhoCorasick
 
-#define ADS_DS_AHO_CORASICK_AHO_CORASICK_AUTOMATA_INL_HPP_
+#define ADS_ALGO_AHO_CORASICK_AHO_CORASICK_INL_HPP_
 #include "aho_corasick-inl.hpp"
-#undef ADS_DS_AHO_CORASICK_AHO_CORASICK_AUTOMATA_INL_HPP_
+#undef ADS_ALGO_AHO_CORASICK_AHO_CORASICK_INL_HPP_
