@@ -40,6 +40,22 @@ TEST(AhoCorasickAutomata, SimpleTest) {
   expectSetEquality(automata.findAllOccurrences(text), expected_occurrences);
 }
 
+TEST(AhoCorasickAutomata, MultipleOccurrences) {
+  TLetterAhoCorasick automata;
+  automata.addString("aba");
+  automata.addString("hers");
+  automata.addString("she");
+  const std::string text = "ababababasheshe";
+  std::unordered_map<std::size_t, std::unordered_set<std::size_t>> expected_occurrences;
+  expected_occurrences[0].insert(0);
+  expected_occurrences[2].insert(0);
+  expected_occurrences[4].insert(0);
+  expected_occurrences[6].insert(0);
+  expected_occurrences[9].insert(2);
+  expected_occurrences[12].insert(2);
+  expectSetEquality(automata.findAllOccurrences(text), expected_occurrences);
+}
+
 int main(int argc, char* argv[]) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
