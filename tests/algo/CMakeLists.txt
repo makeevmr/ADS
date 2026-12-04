@@ -5,6 +5,12 @@ foreach(exec_name dir_name IN ZIP_LISTS ALGO_EXECUTABLE_NAMES ALGO_DIR_NAMES)
 endforeach()
 
 foreach(exec_name dir_name IN ZIP_LISTS ALGO_EXECUTABLE_NAMES ALGO_DIR_NAMES)
-  target_link_libraries(${exec_name} PRIVATE GTest::GTest ${dir_name}_objs)
+  list(FIND ALGO_HEADER_FILES_ONLY "${dir_name}" INDEX)
+  if(INDEX EQUAL -1)
+    target_link_libraries(${exec_name} PRIVATE ${dir_name}_objs)
+  endif()
+
+  target_link_libraries(${exec_name} PRIVATE GTest::GTest)
   add_test(g${exec_name} ${exec_name})
+
 endforeach()

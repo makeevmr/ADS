@@ -3,7 +3,7 @@
 
 #include <gtest/gtest.h>
 
-#include "ds/aho_corasick/aho_corasick.hpp"
+#include "algo/aho_corasick/aho_corasick.hpp"
 
 using namespace NAds::NDs::NAhoCorasick;
 

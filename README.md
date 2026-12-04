@@ -25,23 +25,23 @@ cmake --build . --target test_segment_tree
 ## Tests targets
 
 ### Algorithms
+- `test_aho_corasick`
 - `test_euclidean`
 - `test_kmp`
 - `test_sieve`
 
 ### Data structures
-- `test_aho_corasick`
 - `test_heap`
 - `test_segment_tree`
 
 ## Executable paths
 
 ### Algorithms
+- `./tests/algo/test_aho_corasick`
 - `./tests/algo/test_euclidean`
 - `./tests/algo/test_kmp`
 - `./tests/algo/test_sieve`
 
 ### Data structures
-- `./tests/ds/test_aho_corasick`
 - `./tests/ds/test_heap`
 - `./tests/ds/test_segment_tree`
