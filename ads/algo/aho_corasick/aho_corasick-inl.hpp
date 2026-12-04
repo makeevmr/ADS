@@ -36,7 +36,7 @@ void TAhoCorasick<AlphaLeft, AlphaRight>::addString(const std::string& s) {
   Nodes_[curr_node].StrSize = s.size();
 }
 
-// Return pairs[index of end position of string in text, string index]
+// Return pairs[index of start position of string in text, string index]
 template <char AlphaLeft, char AlphaRight>
 requires(AlphaRight >= AlphaLeft)
 [[nodiscard]] TAhoCorasick<AlphaLeft, AlphaRight>::TOccurrences

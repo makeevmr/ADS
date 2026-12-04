@@ -23,7 +23,7 @@ public:
 
   void addString(const std::string& s);
 
-  // Return pairs[index of end position of string in text, string index]
+  // Return pairs[index of start position of string in text, string index]
   [[nodiscard]] TOccurrences findAllOccurrences(const std::string& text);
 
 private:
