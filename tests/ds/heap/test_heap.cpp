@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 
 #include "ds/heap/heap.hpp"
-#include "ds/heap/compare.hpp"
+#include "utils/compare/compare.hpp"
 
 using namespace NAds::NDs::NHeap;
 

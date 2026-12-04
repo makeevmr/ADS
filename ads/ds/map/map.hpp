@@ -9,7 +9,9 @@ namespace NAds::NDs::NMap {
 
 // Implementation of map using AA Tree
 // The comparator must satisfy strict weak ordering relation
-// TODO try to implement custom Allocator
+// TODO:
+// - implement custom allocator
+// - add operator[]
 template <typename TKey, typename T, typename TCompare>
 class TMap {
 private:

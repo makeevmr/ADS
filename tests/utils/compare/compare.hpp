@@ -7,13 +7,13 @@ namespace NAds::NDs::NHeap {
 template <typename T>
 class TMoreCompare {
 public:
-  bool operator()(const T& left, const T& right);
+  bool operator()(const T& left, const T& right) const;
 };
 
 template <typename T>
 class TLessCompare {
 public:
-  bool operator()(const T& left, const T& right);
+  bool operator()(const T& left, const T& right) const;
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

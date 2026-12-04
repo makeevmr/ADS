@@ -9,12 +9,12 @@ namespace NAds::NDs::NHeap {
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 template <typename T>
-bool TMoreCompare<T>::operator()(const T& left, const T& right) {
+bool TMoreCompare<T>::operator()(const T& left, const T& right) const {
   return left > right;
 }
 
 template <typename T>
-bool TLessCompare<T>::operator()(const T& left, const T& right) {
+bool TLessCompare<T>::operator()(const T& left, const T& right) const {
   return left < right;
 }
 

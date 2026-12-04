@@ -32,6 +32,7 @@ cmake --build . --target test_segment_tree
 
 ### Data structures
 - `test_heap`
+- `test_map`
 - `test_segment_tree`
 
 ## Executable paths
@@ -44,4 +45,5 @@ cmake --build . --target test_segment_tree
 
 ### Data structures
 - `./tests/ds/test_heap`
+- `./tests/ds/test_map`
 - `./tests/ds/test_segment_tree`

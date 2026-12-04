@@ -472,13 +472,13 @@ template <typename TKey, typename T, typename TCompare>
 template <typename TKey, typename T, typename TCompare>
 TMap<TKey, T, TCompare>::TNode* TMap<TKey, T, TCompare>::skew(
     TMap<TKey, T, TCompare>::TNode* node) noexcept {
-  if ((node->Left == nullptr) || (node->Level != node->Left->level)) {
+  if ((node->Left == nullptr) || (node->Level != node->Left->Level)) {
     return node;
   }
   TNode* left_node = node->Left;
   node->Left = left_node->Right;
   if (left_node->Right != nullptr) {
-    left_node->Right->parent = node;
+    left_node->Right->Parent = node;
   }
   left_node->Right = node;
   left_node->Parent = node->Parent;
@@ -500,13 +500,13 @@ template <typename TKey, typename T, typename TCompare>
 TMap<TKey, T, TCompare>::TNode* TMap<TKey, T, TCompare>::split(
     TMap<TKey, T, TCompare>::TNode* node) noexcept {
   if (node->Right == nullptr || node->Right->Right == nullptr ||
-      node->Level != node->Right->Right->level) {
+      node->Level != node->Right->Right->Level) {
     return node;
   }
   TNode* right_node = node->Right;
   node->Right = right_node->Left;
   if (right_node->Left != nullptr) {
-    right_node->Left->parent = node;
+    right_node->Left->Parent = node;
   }
   right_node->Left = node;
   right_node->Parent = node->Parent;
@@ -621,7 +621,7 @@ template <typename TKey, typename T, typename TCompare>
 
 template <typename TKey, typename T, typename TCompare>
 [[nodiscard]] TMap<TKey, T, TCompare>::TNode* TMap<TKey, T, TCompare>::findParent(
-    const TMap<TKey, T, TCompare>::TKeyType& search_key) const noexcept {
+    const TKeyType& search_key) const noexcept {
   TNode* parent = nullptr;
   TNode* node = Root_;
   while (node != nullptr) {
