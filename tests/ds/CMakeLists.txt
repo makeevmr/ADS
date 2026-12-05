@@ -1,26 +1,23 @@
+function(add_executables_for_several_dirs DIR_NAMES EXECUTABLE_NAMES)
+  foreach(exec_name dir_name IN ZIP_LISTS ${EXECUTABLE_NAMES} ${DIR_NAMES})
+    add_executable(${exec_name} ${dir_name}/${exec_name}.cpp)
+  endforeach()
+
+  add_target_compile_options_and_link_gtest_library(${EXECUTABLE_NAMES})
+endfunction()
+
+function(add_executables_for_single_dir DIR_NAME EXECUTABLE_NAMES)
+  foreach(exec_name IN LISTS ${EXECUTABLE_NAMES})
+    add_executable(${exec_name} ${DIR_NAME}/${exec_name}.cpp)
+  endforeach()
+
+  add_target_compile_options_and_link_gtest_library(${EXECUTABLE_NAMES})
+endfunction()
+
 create_executable_names_from_dirs(DS_DIR_NAMES DS_EXECUTABLE_NAMES)
+add_executables_for_several_dirs(DS_DIR_NAMES DS_EXECUTABLE_NAMES)
 
-foreach(exec_name dir_name IN ZIP_LISTS DS_EXECUTABLE_NAMES DS_DIR_NAMES)
-  add_executable(${exec_name} ${dir_name}/${exec_name}.cpp)
-endforeach()
+set(QUEUE_DIR_NAME queue)
+set(QUEUE_EXECUTABLE_NAMES test_dynamic_queue)
 
-if(CMAKE_BUILD_TYPE STREQUAL Release)
-  message(STATUS "RELEASE BUILD TYPE")
-  foreach(exec_name IN LISTS DS_EXECUTABLE_NAMES)
-    target_compile_options(${exec_name}
-                           PUBLIC ${GCC_RELEASE_BUILD_TYPE_COMPILE_FLAGS})
-  endforeach()
-endif()
-
-if(CMAKE_BUILD_TYPE STREQUAL Debug)
-  message(STATUS "DEBUG BUILD TYPE")
-  foreach(exec_name IN LISTS DS_EXECUTABLE_NAMES)
-    target_compile_options(${exec_name}
-                           PUBLIC ${GCC_DEBUG_BUILD_TYPE_COMPILE_FLAGS})
-  endforeach()
-endif()
-
-foreach(exec_name IN LISTS DS_EXECUTABLE_NAMES)
-  target_link_libraries(${exec_name} PRIVATE GTest::GTest)
-  add_test(g${exec_name} ${exec_name})
-endforeach()
+add_executables_for_single_dir(${QUEUE_DIR_NAME} QUEUE_EXECUTABLE_NAMES)

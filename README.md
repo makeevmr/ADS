@@ -31,6 +31,7 @@ cmake --build . --target test_segment_tree
 - `test_sieve`
 
 ### Data structures
+- `test_dynamic_queue`
 - `test_heap`
 - `test_map`
 - `test_segment_tree`
@@ -45,6 +46,7 @@ cmake --build . --target test_segment_tree
 - `./tests/algo/test_sieve`
 
 ### Data structures
+- `./tests/ds/test_dynamic_queue`
 - `./tests/ds/test_heap`
 - `./tests/ds/test_map`
 - `./tests/ds/test_segment_tree`

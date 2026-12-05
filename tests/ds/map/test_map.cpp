@@ -19,7 +19,7 @@ TEST(Map, SimpleTest) {
   std::map<int, int, TLessCompare<int>> std_map;
   TMap<int, int, TLessCompare<int>> ads_map;
 
-  for (int i = 1; i < 1000; ++i) {
+  for (int i = 1; i <= 1000; ++i) {
     int new_rand_int = uniform_distribution(number_generator);
     std_map[i] = new_rand_int;
     ads_map.insert({i, new_rand_int});
@@ -32,11 +32,16 @@ TEST(Map, SimpleTest) {
     prev_key = key;
   }
 
+  EXPECT_EQ(ads_map.getSize(), 1000);
+
   for (const auto& [key, value] : std_map) {
     auto iter = ads_map.find(key);
     EXPECT_TRUE(iter != ads_map.end());
     EXPECT_EQ(iter->second, value);
+    ads_map.erase(key);
   }
+
+  EXPECT_TRUE(ads_map.empty());
 }
 
 int main(int argc, char* argv[]) {

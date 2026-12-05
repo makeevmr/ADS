@@ -555,11 +555,11 @@ template <typename TKey, typename T, typename TCompare>
 
 template <typename TKey, typename T, typename TCompare>
 void TMap<TKey, T, TCompare>::decreaseNodeLevel(TMap<TKey, T, TCompare>::TNode* node) noexcept {
-  TSizeType left_diff = node->Left != nullptr ? node->Level - node->Left->level : node->Level;
-  TSizeType right_diff = node->Right != nullptr ? node->Level - node->Right->level : node->Level;
+  TSizeType left_diff = node->Left != nullptr ? node->Level - node->Left->Level : node->Level;
+  TSizeType right_diff = node->Right != nullptr ? node->Level - node->Right->Level : node->Level;
   if (left_diff > 1 || right_diff > 1) {
-    if (node->Right != nullptr && node->Right->level == node->Level) {
-      --node->Right->level;
+    if (node->Right != nullptr && node->Right->Level == node->Level) {
+      --node->Right->Level;
     }
     --node->Level;
   }

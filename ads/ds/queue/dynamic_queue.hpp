@@ -9,6 +9,7 @@ namespace NAds::NDs::NQueue {
 // Queue implementation on heap
 // TODO:
 // - don't handle front on empty queue, should be UB.
+// - add constructor with no arguments
 template <typename T>
 class TDynamicQueue {
 public:
