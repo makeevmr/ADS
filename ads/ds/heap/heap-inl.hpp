@@ -4,7 +4,7 @@
 #include "heap.hpp"
 #endif
 
-#include <stdexcept>
+#include <utility>
 
 namespace NAds::NDs::NHeap {
 
@@ -85,9 +85,6 @@ THeap<T, TCompare>::~THeap() {
 // Element access
 template <typename T, typename TCompare>
 [[nodiscard]] typename THeap<T, TCompare>::TConstReference THeap<T, TCompare>::top() const {
-  if (Size_ == 0) {
-    throw std::length_error("Heap is empty");
-  }
   return Data_[0];
 }
 
@@ -125,9 +122,6 @@ void THeap<T, TCompare>::push(const TValueType&& value) {
 
 template <typename T, typename TCompare>
 void THeap<T, TCompare>::pop() {
-  if (Size_ == 0) {
-    throw std::length_error("Heap is empty");
-  }
   Data_[0] = std::move(Data_[Size_ - 1]);
   if (!std::is_trivially_destructible_v<T>) {
     (Data_ + Size_ - 1)->~TValueType();

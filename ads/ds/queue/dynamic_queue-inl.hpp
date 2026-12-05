@@ -127,7 +127,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] std::size_t TDynamicQueue<T>::getSize() const noexcept {
+[[nodiscard]] std::size_t TDynamicQueue<T>::size() const noexcept {
   return Size_;
 }
 

@@ -46,9 +46,9 @@ list(
   -Wsign-conversion
   -Wsign-promo)
 
-# executable names for tests
+# Executable names for tests
 list(APPEND ALGO_DIR_NAMES aho_corasick euclidean kmp sieve)
-list(APPEND DS_DIR_NAMES heap map segment_tree)
+list(APPEND DS_DIR_NAMES heap map segment_tree stack)
 
 # Algorithms that does not contain cpp files
 list(APPEND ALGO_HEADER_FILES_ONLY aho_corasick)

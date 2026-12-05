@@ -82,7 +82,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] std::size_t TStackQueue<T>::getSize() const noexcept {
+[[nodiscard]] std::size_t TStackQueue<T>::size() const noexcept {
   return Size_;
 }
 

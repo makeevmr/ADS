@@ -42,7 +42,7 @@ public:
   // Capacity
   [[nodiscard]] bool empty() const noexcept;
 
-  [[nodiscard]] std::size_t getSize() const noexcept;
+  [[nodiscard]] std::size_t size() const noexcept;
 
   // Modifiers
   void pop();

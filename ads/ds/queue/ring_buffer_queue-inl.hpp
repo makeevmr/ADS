@@ -85,7 +85,7 @@ requires(N > 0)
 
 template <typename T, std::size_t N>
 requires(N > 0)
-[[nodiscard]] std::size_t TRingBufferQueue<T, N>::getSize() const noexcept {
+[[nodiscard]] std::size_t TRingBufferQueue<T, N>::size() const noexcept {
   return Size_;
 }
 

@@ -4,8 +4,8 @@
 #include "stack.hpp"
 #endif
 
-#include <stdexcept>
 #include <type_traits>
+#include <utility>
 
 namespace NAds::NDs::NStack {
 
@@ -65,33 +65,21 @@ TStack<T>::~TStack() {
 
 template <typename T>
 [[nodiscard]] TStack<T>::TReference TStack<T>::top() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty stack");
-  }
   return Data_[Size_ - 1];
 }
 
 template <typename T>
 [[nodiscard]] TStack<T>::TConstReference TStack<T>::top() const {
-  if (Size_ == 0) {
-    throw std::length_error("Empty stack");
-  }
   return Data_[Size_ - 1];
 }
 
 template <typename T>
 [[nodiscard]] TStack<T>::TReference TStack<T>::bottom() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty stack");
-  }
   return Data_[0];
 }
 
 template <typename T>
 [[nodiscard]] TStack<T>::TConstReference TStack<T>::bottom() const {
-  if (Size_ == 0) {
-    throw std::length_error("Empty stack");
-  }
   return Data_[0];
 }
 
@@ -101,7 +89,7 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] TStack<T>::TSizeType TStack<T>::getSize() const noexcept {
+[[nodiscard]] TStack<T>::TSizeType TStack<T>::size() const noexcept {
   return Size_;
 }
 
@@ -125,9 +113,6 @@ void TStack<T>::resize(TSizeType new_capacity) {
 
 template <typename T>
 void TStack<T>::pop() {
-  if (Size_ == 0) {
-    throw std::length_error("Empty stack");
-  }
   if (!std::is_trivially_destructible_v<T>) {
     (Data_ + Size_ - 1)->~T();
   }
@@ -150,24 +135,6 @@ void TStack<T>::push(const T&& value) {
   }
   new (Data_ + Size_) T(std::move(value));
   ++Size_;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
-template <typename T>
-template <typename TType>
-void TStack<T>::TMoveStackContent<TType>::get(TStack<TType>& move_to, TStack<TType>& move_from) {
-  if (std::is_move_constructible_v<TType>) {
-    while (!move_from.empty()) {
-      move_to.push(std::move(move_from.top()));
-      --move_from.Size_;
-    }
-  } else {
-    while (!move_from.empty()) {
-      move_to.push(move_from.top());
-      move_from.pop();
-    }
-  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

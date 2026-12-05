@@ -34,7 +34,8 @@ public:
   [[nodiscard]] TConstReference top() const;
 
   // Necessary for efficient implementation of a queue on 2 stacks
-  // TODO: consider refactor this method (maybe make it private)
+  // TODO:
+  // - consider refactor this method (maybe make it private, or better remove)
   [[nodiscard]] TReference bottom();
 
   [[nodiscard]] TConstReference bottom() const;
@@ -42,7 +43,7 @@ public:
   // Capacity
   [[nodiscard]] bool empty() const noexcept;
 
-  [[nodiscard]] TSizeType getSize() const noexcept;
+  [[nodiscard]] TSizeType size() const noexcept;
 
   // Modifiers
   void resize(TSizeType new_capacity);
@@ -52,13 +53,6 @@ public:
   void push(const T& value);
 
   void push(const T&& value);
-
-  // Move content of one push_stack to pop_stack
-  template <typename TType>
-  class TMoveStackContent {
-  public:
-    static void get(TStack<TType>& move_to, TStack<TType>& move_from);
-  };
 
 private:
   void swap(TStack<T>& other) noexcept;
