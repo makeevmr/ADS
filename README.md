@@ -33,6 +33,7 @@ cmake --build . --target test_segment_tree
 ### Data structures
 - `test_dynamic_queue`
 - `test_ring_buffer_queue`
+- `test_stack_queue`
 - `test_heap`
 - `test_map`
 - `test_segment_tree`
@@ -49,6 +50,7 @@ cmake --build . --target test_segment_tree
 ### Data structures
 - `./tests/ds/test_dynamic_queue`
 - `./tests/ds/test_ring_buffer_queue`
+- `./tests/ds/test_stack_queue`
 - `./tests/ds/test_heap`
 - `./tests/ds/test_map`
 - `./tests/ds/test_segment_tree`

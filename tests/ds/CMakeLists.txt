@@ -18,6 +18,6 @@ create_executable_names_from_dirs(DS_DIR_NAMES DS_EXECUTABLE_NAMES)
 add_executables_for_several_dirs(DS_DIR_NAMES DS_EXECUTABLE_NAMES)
 
 set(QUEUE_DIR_NAME queue)
-set(QUEUE_EXECUTABLE_NAMES test_dynamic_queue  test_ring_buffer_queue)
+set(QUEUE_EXECUTABLE_NAMES test_dynamic_queue test_ring_buffer_queue test_stack_queue)
 
 add_executables_for_single_dir(${QUEUE_DIR_NAME} QUEUE_EXECUTABLE_NAMES)

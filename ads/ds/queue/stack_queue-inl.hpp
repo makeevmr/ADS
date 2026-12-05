@@ -93,7 +93,17 @@ void TStackQueue<T>::pop() {
     throw std::length_error("Empty queue");
   }
   if (PopStack_.empty()) {
-    NAds::NDs::NStack::TStack<T>::template MoveStackContent<T>::get(PopStack_, PushStack_);
+    if (std::is_move_constructible_v<T>) {
+      while (!PushStack_.empty()) {
+        PopStack_.push(std::move(PushStack_.top()));
+        PushStack_.pop();
+      }
+    } else {
+      while (!PushStack_.empty()) {
+        PopStack_.push(PushStack_.top());
+        PushStack_.pop();
+      }
+    }
   }
   PopStack_.pop();
   --Size_;
